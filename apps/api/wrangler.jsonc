@@ -21,7 +21,7 @@
   // ],
   "d1_databases": [
     {
-      "binding": "dev-lens",
+      "binding": "DB",
       "database_name": "dev-lens-db",
     },
   ],

@@ -1,25 +1,16 @@
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { betterAuth } from "better-auth";
-import type { Env } from "~/env";
+import { createDb } from "~/db/client";
+import type { WorkerEnv } from "~/env";
+import { createAuthConfig } from "~/lib/auth.config";
 
-export const createAuth = (env: Env) =>
-  betterAuth({
-    secret: env.BETTER_AUTH_SECRET,
-    baseURL: env.BETTER_AUTH_URL,
-    emailAndPassword: {
-      enabled: true,
-    },
-    socialProviders: {
-      github: {
-        clientId: env.GITHUB_CLIENT_ID,
-        clientSecret: env.GITHUB_CLIENT_SECRET,
-      },
-    },
-    advanced: {
-      crossSubDomainCookies: {
-        enabled: true,
-      },
-    },
-  });
+export const auth = betterAuth({
+  database: drizzleAdapter({} as ReturnType<typeof createDb>, {
+    provider: "sqlite",
+  }),
+});
+
+export const createAuth = (env: WorkerEnv) => createAuthConfig(env);
 
 export type AuthSession = Awaited<
   ReturnType<ReturnType<typeof createAuth>["api"]["getSession"]>
