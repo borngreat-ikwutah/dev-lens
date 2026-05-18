@@ -8,11 +8,12 @@ export const envSchema = z.object({
 });
 
 export type Env = z.infer<typeof envSchema>;
+export type WorkerEnv = Env;
 
 export const createEnv = (rawEnv: unknown) => envSchema.parse(rawEnv);
 
 declare global {
-  var env: Env | undefined;
+  var env: WorkerEnv | undefined;
 }
 
 export {};
